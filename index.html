@@ -3,10 +3,283 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rising Above AI</title>
+    <title>Rising Above AI&trade;</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap');
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0f172a;
+            --accent: #6366f1;
+            --accent-light: #818cf8;
+            --surface: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --glow: rgba(99, 102, 241, 0.15);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 50% 0%, rgba(99, 102, 241, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 40% at 10% 60%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--accent-light);
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 6rem 0 4rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #f8fafc 0%, #c7d2fe 50%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero h1 .tm {
+            font-size: 0.35em;
+            vertical-align: super;
+            -webkit-text-fill-color: var(--accent-light);
+            font-family: 'Inter', sans-serif;
+            font-weight: 400;
+        }
+
+        .hero .tagline {
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            font-weight: 300;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 1.5rem auto 0;
+            line-height: 1.7;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 3rem auto;
+        }
+
+        /* Cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding-bottom: 6rem;
+        }
+
+        .card {
+            position: relative;
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.7), rgba(15, 23, 42, 0.9));
+            border: 1px solid rgba(99, 102, 241, 0.12);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-decoration: none;
+            color: var(--text);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 60px var(--glow);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+            display: block;
+        }
+
+        .card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            font-weight: 300;
+        }
+
+        .card .visit {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent-light);
+            letter-spacing: 0.05em;
+            transition: gap 0.3s ease;
+        }
+
+        .card:hover .visit {
+            gap: 0.8rem;
+        }
+
+        .visit .arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .visit .arrow {
+            transform: translateX(3px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0 3rem;
+            border-top: 1px solid rgba(99, 102, 241, 0.08);
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+        }
+
+        /* Subtle float animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .hero h1 {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero {
+                padding: 4rem 0 3rem;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
 </head>
 <body>
-    <h1>Rising Above AI</h1>
-    <p>Coming soon.</p>
+    <div class="bg-gradient"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo-text">Rising Above AI&trade;</div>
+        </header>
+
+        <section class="hero">
+            <h1>Rising Above AI<span class="tm">&trade;</span></h1>
+            <p class="tagline">Empowering critical thought in an age of artificial intelligence. We build tools, literature, and frameworks that elevate human reasoning.</p>
+            <div class="divider"></div>
+        </section>
+
+        <section class="cards">
+            <a href="https://risingaboverecall.com" class="card" target="_blank" rel="noopener">
+                <span class="card-icon">&#128214;</span>
+                <h2>Rising Above Recall&trade;</h2>
+                <p>The book that challenges readers to move beyond surface-level information retrieval and cultivate deeper understanding in an AI-driven world.</p>
+                <span class="visit">Visit risingaboverecall.com <span class="arrow">&rarr;</span></span>
+            </a>
+
+            <a href="https://vervetrap.com" class="card" target="_blank" rel="noopener">
+                <span class="card-icon">&#127918;</span>
+                <h2>Verve Trap&trade;</h2>
+                <p>An interactive game designed for educators&mdash;sparking engagement, sharpening analytical skills, and bringing critical thinking to life in the classroom.</p>
+                <span class="visit">Visit vervetrap.com <span class="arrow">&rarr;</span></span>
+            </a>
+
+            <a href="https://inputcriticalthinking.com" class="card" target="_blank" rel="noopener">
+                <span class="card-icon">&#129504;</span>
+                <h2>Input Critical Thinking&trade;</h2>
+                <p>An abstract framework for determining intellectual rigor in an AI society&mdash;measuring and elevating the quality of human thought alongside machine output.</p>
+                <span class="visit">Visit inputcriticalthinking.com <span class="arrow">&rarr;</span></span>
+            </a>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 Rising Above AI&trade;. All rights reserved.</p>
+        </footer>
+    </div>
 </body>
 </html>
